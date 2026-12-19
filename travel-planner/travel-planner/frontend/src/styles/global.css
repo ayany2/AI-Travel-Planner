@@ -1,0 +1,271 @@
+/* ==========================================================================
+   DESIGN TOKENS
+   Palette: "Waypoint" — deep ocean blue, sandy neutral, sunset coral, teal.
+   Chosen to evoke a paper travel journal + coastline map, not a generic
+   SaaS dashboard.
+   ========================================================================== */
+:root {
+  /* Core palette */
+  --color-ocean-900: #0a2a3d;   /* deep navy ink — headings, primary text */
+  --color-ocean-700: #0b3d5c;   /* deep ocean blue — primary brand */
+  --color-ocean-500: #1c6690;   /* mid ocean — links, secondary actions */
+  --color-teal-500: #2ca6a4;    /* teal accent — success, tags */
+  --color-coral-500: #ff6b4a;   /* sunset coral — primary CTA / accent */
+  --color-coral-600: #e8552f;   /* coral hover */
+  --color-sand-100: #faf6ee;    /* page background */
+  --color-sand-200: #f2e9d8;    /* card background */
+  --color-sand-300: #e8dcc3;    /* borders, dividers */
+  --color-sand-500: #cdbb95;    /* muted borders */
+  --color-ink-muted: #5b6b73;   /* secondary text */
+  --color-white: #ffffff;
+  --color-danger: #c1462f;
+
+  /* Typography */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Work Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Radii & shadows */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-soft: 0 4px 20px rgba(10, 42, 61, 0.08);
+  --shadow-lifted: 0 12px 32px rgba(10, 42, 61, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-sand-100);
+  color: var(--color-ocean-900);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--color-ocean-900);
+  margin: 0 0 var(--space-3) 0;
+  line-height: 1.15;
+}
+
+p {
+  margin: 0 0 var(--space-3) 0;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+}
+
+a {
+  color: var(--color-ocean-500);
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+/* Visible focus ring everywhere for keyboard accessibility */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--color-teal-500);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ==========================================================================
+   LAYOUT SHELL
+   ========================================================================== */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-6);
+  background-color: var(--color-ocean-900);
+  color: var(--color-sand-100);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.app-header .brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--color-white);
+  text-decoration: none;
+}
+
+.app-header .brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-coral-500), var(--color-teal-500));
+  flex-shrink: 0;
+}
+
+.app-nav {
+  display: flex;
+  gap: var(--space-5);
+}
+
+.app-nav a {
+  color: var(--color-sand-200);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.app-nav a.active,
+.app-nav a:hover {
+  color: var(--color-white);
+  border-bottom-color: var(--color-coral-500);
+}
+
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5) var(--space-8);
+}
+
+@media (max-width: 640px) {
+  .app-header {
+    padding: var(--space-3) var(--space-4);
+  }
+  .app-nav {
+    gap: var(--space-3);
+  }
+  .app-nav a {
+    font-size: 0.85rem;
+  }
+  .app-main {
+    padding: var(--space-5) var(--space-3) var(--space-7);
+  }
+}
+
+/* ==========================================================================
+   SHARED UI PRIMITIVES
+   ========================================================================== */
+.card {
+  background: var(--color-white);
+  border: 1px solid var(--color-sand-300);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 12px 22px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background-color: var(--color-coral-500);
+  color: var(--color-white);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-coral-600);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-ocean-700);
+  border: 1.5px solid var(--color-ocean-700);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-ocean-700);
+  color: var(--color-white);
+}
+
+.btn-ghost {
+  background-color: var(--color-sand-200);
+  color: var(--color-ocean-900);
+}
+
+.btn-ghost:hover {
+  background-color: var(--color-sand-300);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  background-color: rgba(44, 166, 164, 0.14);
+  color: var(--color-teal-500);
+}
+
+.tag-coral {
+  background-color: rgba(255, 107, 74, 0.14);
+  color: var(--color-coral-600);
+}
+
+.section-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-coral-600);
+  margin-bottom: var(--space-2);
+}
