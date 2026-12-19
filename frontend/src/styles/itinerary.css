@@ -1,0 +1,219 @@
+.itinerary-empty {
+  text-align: center;
+  max-width: 480px;
+  margin: var(--space-8) auto;
+}
+
+.itinerary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-5);
+}
+
+.itinerary-header h1 {
+  font-size: 2.1rem;
+}
+
+.itinerary-subtitle {
+  margin-bottom: var(--space-3);
+}
+
+.itinerary-interest-tags {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.itinerary-summary-card {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 160px;
+  background: linear-gradient(160deg, var(--color-ocean-700), var(--color-ocean-900));
+  color: var(--color-white);
+  border: none;
+}
+
+.summary-label {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.summary-value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.summary-currency {
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+.itinerary-actions {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-7);
+  flex-wrap: wrap;
+}
+
+.itinerary-days {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.day-block-header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.day-block-header h2 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.day-date {
+  color: var(--color-ink-muted);
+  font-size: 0.9rem;
+}
+
+.day-total {
+  margin-left: auto;
+  font-weight: 600;
+  color: var(--color-teal-500);
+  background: rgba(44, 166, 164, 0.12);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   Signature element: the "route timeline" — a dashed line connecting each
+   stop of the day like pins along a paper map route.
+   ========================================================================== */
+.route-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.route-stop {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.route-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 6px;
+}
+
+.route-marker-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-coral-500);
+  border: 3px solid var(--color-sand-100);
+  box-shadow: 0 0 0 2px var(--color-coral-500);
+  flex-shrink: 0;
+}
+
+.route-marker-line {
+  flex: 1;
+  width: 2px;
+  min-height: 40px;
+  background-image: linear-gradient(to bottom, var(--color-sand-500) 60%, transparent 40%);
+  background-size: 2px 12px;
+  background-repeat: repeat-y;
+  margin-top: 4px;
+}
+
+.route-content {
+  flex: 1;
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.route-content-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.period-icon {
+  font-size: 1.1rem;
+}
+
+.period-label {
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-ocean-700);
+}
+
+.activity-cost {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--color-ocean-900);
+}
+
+.activity-title {
+  font-size: 1.15rem;
+  margin-bottom: var(--space-2);
+}
+
+.map-placeholder {
+  margin-top: var(--space-3);
+  height: 90px;
+  border-radius: var(--radius-sm);
+  background: repeating-linear-gradient(
+    135deg,
+    var(--color-sand-200),
+    var(--color-sand-200) 10px,
+    var(--color-sand-300) 10px,
+    var(--color-sand-300) 20px
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: var(--color-ink-muted);
+  border: 1px dashed var(--color-sand-500);
+}
+
+@media (max-width: 640px) {
+  .itinerary-header {
+    flex-direction: column;
+  }
+  .day-total {
+    margin-left: 0;
+  }
+}
+
+/* Print styles for the "Download as PDF" flow (browser print-to-PDF) */
+@media print {
+  .app-header,
+  .no-print,
+  footer {
+    display: none !important;
+  }
+  .app-main {
+    max-width: 100%;
+    padding: 0;
+  }
+  .route-content {
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+}
